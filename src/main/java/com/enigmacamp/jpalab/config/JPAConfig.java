@@ -3,19 +3,26 @@ package com.enigmacamp.jpalab.config;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import lombok.NoArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+@Slf4j
 public class JPAConfig {
 
+    private static final Logger logger =  LoggerFactory.getLogger(JPAConfig.class);
     private static final String PERSISTENCE_UNIT_NAME = "jpa-lab-pu";
     private static EntityManagerFactory emf;
 
-    private JPAConfig() {}
-
     private static EntityManagerFactory getEntityManagerFactory() {
         try {
-            emf = Persistence.createEntityManagerFactory(PERSISTENCE_UNIT_NAME);
+            if(emf == null) {
+                emf = Persistence.createEntityManagerFactory(PERSISTENCE_UNIT_NAME);
+                logger.info("JPAConfig created");
+            }
         } catch (Exception e) {
-            System.out.println("Failed to initialize EntityManagerFactory...  " + e.getMessage() );
+            logger.error("Failed JPAConfig getEntityManagerFactory... {}", e.getMessage());
             throw new RuntimeException("Could not create EntityManagerFactory", e);
         }
         return emf;

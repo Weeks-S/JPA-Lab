@@ -1,0 +1,34 @@
+package com.enigmacamp.jpalab.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "students")
+@Getter @Setter
+@NoArgsConstructor @AllArgsConstructor
+@Builder
+public class Student {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+
+    @OneToOne(mappedBy = "student", cascade = CascadeType.ALL)
+    private StudentProfile profile;
+
+    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL)
+    private List<Project> projects = new ArrayList<>();
+
+    public void addProject(Project p){
+        projects.add(p);
+        p.setStudent(this);
+    }
+
+}
