@@ -18,11 +18,15 @@ public class Project {
     @Column(nullable = false)
     private String title;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "student_id")
     private Student student;
 
-    public Project(String title) {
-        this.title = title;
+    @Override
+    public String toString() {
+        return "\n" + "    - "  + title;
     }
+
+
+
 }
