@@ -8,7 +8,6 @@ import lombok.*;
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
 @Builder
-@ToString(exclude = "student")
 public class Project {
 
     @Id
